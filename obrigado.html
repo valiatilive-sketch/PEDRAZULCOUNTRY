@@ -220,7 +220,7 @@ document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', PIXEL_ID);
 fbq('track', 'PageView');
 // Quem vê esta página vira lead, mas só 1 vez por pessoa (marcado no navegador)
-const CHAVE_LEAD = 'pedraazul_lead_enviado';
+const CHAVE_LEAD = 'pedraazul_lead_' + PIXEL_ID;
 let jaContado = false;
 try { jaContado = localStorage.getItem(CHAVE_LEAD) === '1'; } catch (e) {}
 if (!jaContado) {

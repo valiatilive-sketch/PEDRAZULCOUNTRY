@@ -219,7 +219,14 @@ t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', PIXEL_ID);
 fbq('track', 'PageView');
-fbq('track', 'Lead', { content_name: 'Pedra Azul Country Festival - 27 a 29/05/2027' });   // quem vê esta página vira lead
+// Quem vê esta página vira lead, mas só 1 vez por pessoa (marcado no navegador)
+const CHAVE_LEAD = 'pedraazul_lead_enviado';
+let jaContado = false;
+try { jaContado = localStorage.getItem(CHAVE_LEAD) === '1'; } catch (e) {}
+if (!jaContado) {
+  fbq('track', 'Lead', { content_name: 'Pedra Azul Country Festival - 27 a 29/05/2027' });
+  try { localStorage.setItem(CHAVE_LEAD, '1'); } catch (e) {}
+}
 document.getElementById('btn-whats').addEventListener('click', () => fbq('trackCustom', 'CliqueComunidadeWhatsApp'));
 </script>
 </body>

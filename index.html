@@ -474,8 +474,8 @@ form.addEventListener('submit', async (e) => {
     document.querySelector('#fase-cadastro .legal').hidden = true;
     $('sucesso').scrollIntoView({ behavior: 'smooth', block: 'center' });
     cta.hidden = true;
-    pixel('track', 'Lead', { content_name: CONFIG.evento });
-    $('btn-whats').addEventListener('click', () => pixel('trackCustom', 'CliqueComunidadeWhatsApp'));
+    // O Lead é contado na página de obrigado (obrigado.html), com o botão da comunidade
+    setTimeout(() => { window.location.href = 'obrigado.html'; }, 600);
   } catch (err) {
     btn.disabled = false; $('btn-txt').textContent = 'Fazer meu cadastro agora';
     marcar('nome', true);
